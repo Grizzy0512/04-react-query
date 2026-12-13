@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ComponentType } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import ReactPaginateModule from "react-paginate";
 import type { ReactPaginateProps } from "react-paginate";
 import SearchBar from "../SearchBar/SearchBar";
@@ -26,13 +26,12 @@ export default function App() {
   const [page, setPage] = useState<number>(1);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
-  const { data, isError, isFetching, isSuccess } = useQuery({
-    queryKey: ["movies", query, page],
-    queryFn: () => fetchMovies(query, page),
-    enabled: query !== "",
-    placeholderData: (previousData, previousQuery) =>
-      previousQuery?.queryKey[1] === query ? previousData : undefined,
-  });
+ const { data, isError, isFetching, isSuccess } = useQuery({
+  queryKey: ["movies", query, page],
+  queryFn: () => fetchMovies(query, page),
+  enabled: query !== "",
+  placeholderData: keepPreviousData,
+});
 
   const movies = data?.results ?? [];
   const totalPages = data?.total_pages ?? 0;
