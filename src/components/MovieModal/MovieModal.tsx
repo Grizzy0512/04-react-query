@@ -64,6 +64,6 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }
